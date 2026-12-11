@@ -1,8 +1,9 @@
 {
-  "version": "0.5.3",
+  "version": "0.5.4",
   "track": "production",
   "publicly_available": true,
   "minimum_android": "Android 12L (API 32)",
-  "checked_date": "5 November 2026",
-  "screenshot_note": "Real Android app captures with disposable sample data."
+  "checked_date": "11 December 2026",
+  "screenshot_note": "Real Android app captures with disposable sample data.",
+  "ios_version": "1.0.3"
 }
