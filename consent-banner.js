@@ -138,4 +138,15 @@
       transport_type: 'beacon',
     });
   }, true);
+
+  // Count clicks on the NullKey store links so store clicks can be compared by page.
+  document.addEventListener('click', function (e) {
+    var link = e.target && e.target.closest && e.target.closest('a[href^="https://play.google.com/"], a[href^="https://apps.apple.com/"]');
+    if (!link || typeof window.gtag !== 'function') return;
+    window.gtag('event', 'store_click', {
+      store: link.hostname === 'apps.apple.com' ? 'app_store' : 'google_play',
+      page_path: location.pathname,
+      transport_type: 'beacon',
+    });
+  }, true);
 })();

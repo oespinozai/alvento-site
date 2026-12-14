@@ -45,5 +45,9 @@
   },
   "guides/secure-notes-app-for-android-what-to-check": {
     "title": "Private notes app for Android: what to check"
+  },
+  "guides/google-photos-locked-folder-backup-and-new-phone": {
+    "title": "Is Google Photos Locked Folder backed up? New phone",
+    "description": "Google says Locked Folder items you don't back up stay on that phone only, and are deleted on a factory reset, cleared app data or removing Photos."
   }
 }

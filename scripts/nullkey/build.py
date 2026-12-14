@@ -43,16 +43,17 @@ def play_badge(compact=False):
     cls = 'play-badge compact' if compact else 'play-badge'
     return f'<a href="{PLAY}" class="{cls}" aria-label="Get NullKey on Google Play"><img src="/google-play-badge.png" width="646" height="250" alt="Get it on Google Play"></a>'
 APPSTORE = 'https://apps.apple.com/gb/app/nullkey-private-vault/id6834370662'
-def appstore_badge():
-    return f'<a href="{APPSTORE}" class="appstore-badge" rel="noopener" aria-label="Download NullKey on the App Store"><img src="/app-store-badge.svg" width="120" height="40" alt="Download on the App Store"></a>'
+def appstore_badge(compact=False):
+    cls = 'appstore-badge compact' if compact else 'appstore-badge'
+    return f'<a href="{APPSTORE}" class="{cls}" rel="noopener" aria-label="Download NullKey on the App Store"><img src="/app-store-badge.svg" width="120" height="40" alt="Download on the App Store"></a>'
 def store_badges():
     return '<div class="store-badges">'+play_badge()+appstore_badge()+'</div>'
 def play_text(label, cls=''):
     return f'<a href="{PLAY}" class="{cls}" aria-label="{esc(label)}, opens Google Play">{esc(label)}</a>'
 def mid_guide_cta():
-    return ('<aside class="guide-cta" data-cta="mid"><h2>Try NullKey free on Android</h2>'
-      '<p>Keep up to 30 items free, without an account. Android 12L or later is required. An optional one-time unlock is available.</p>'
-      '<div class="guide-cta-actions">'+play_text('Get NullKey on Google Play','button')+a('/','See how it works','text-link')+'</div></aside>')
+    return ('<aside class="guide-cta" data-cta="mid"><h2>Try NullKey free on Android or iPhone</h2>'
+      '<p>Keep up to 30 items free, without an account. Needs Android 12L or later, or iOS 17 or later on iPhone and iPad. An optional one-time unlock is available.</p>'
+      '<div class="guide-cta-actions">'+play_text('Get NullKey on Google Play','button')+'<a href="'+APPSTORE+'" class="button" rel="noopener" aria-label="Get NullKey on the App Store, opens the App Store">Get NullKey on the App Store</a>'+a('/','See how it works','text-link')+'</div></aside>')
 def guide_end_cta():
     return ('<div class="guide-download"><div>'+store_badges()+'<p>'+play_text('Download NullKey from Google Play')+'</p></div>'
       '<div class="guide-qr"><p>Open Google Play on your phone</p><img src="/play-qr.png" width="128" height="128" alt="" loading="lazy"></div></div>')
@@ -61,7 +62,7 @@ def simple_play_cta():
 def hub_cta():
     return '<div class="hub-download">'+play_text('Get NullKey on Google Play','button')+store_badges()+'</div>'
 def nav(route):
-    product_links = ''.join(a(url,label, 'active' if route==url else '') for url,label in [('/#how-it-works','Overview'),('/features/','Features'),('/security/','Security'),('/guides/','Guides'),('/availability/','Download')])+play_badge(compact=True)
+    product_links = ''.join(a(url,label, 'active' if route==url else '') for url,label in [('/#how-it-works','Overview'),('/features/','Features'),('/security/','Security'),('/guides/','Guides'),('/availability/','Download')])+play_badge(compact=True)+appstore_badge(compact=True)
     return '<a class="skip" href="#main">Skip to content</a><div class="wrap product-bar">'+a('/','<img src="/mark.svg" width="28" height="28" alt="">NullKey <span>An Alvento product</span>','product-identity')+'<nav aria-label="NullKey navigation">'+product_links+'</nav></div>'
 footer = '<footer class="alvento-footer"><div class="wrap"><div class="footer-top"><div>'+a('https://alvento.uk/','alvento<span>.</span>','alvento-logo')+'<p>NullKey. An Alvento product.</p></div><nav aria-label="Footer navigation">'+''.join(a(url,label) for url,label in [('/availability/','Download & compatibility'),('/features/','Features'),('/security/','Security'),(PRIVACY,'App privacy policy'),('/terms/','Terms of use'),('/about/','Product support'),('https://alvento.uk/case-studies/','More from Alvento'),('https://alvento.uk/privacy/','Website privacy')])+'</nav></div><div class="footer-bottom"><span>© 2026 Alvento Ltd. Company No. 16394298. United Kingdom.</span>'+a('https://alvento.uk/','alvento.uk')+' '+a(PLAY,'Get NullKey on Google Play')+' '+a(APPSTORE,'Get NullKey on the App Store')+'</div></div></footer>'
 routes = []
