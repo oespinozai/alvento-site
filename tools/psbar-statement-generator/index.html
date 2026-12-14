@@ -257,7 +257,7 @@ h1, h2, h3, h4 { font-synthesis: none; }
 
 <div class="container">
     <div class="breadcrumb">
-        <a href="/">Home</a> / <a href="/tools">Tools</a> / PSBAR Statement Generator
+        <a href="/">Home</a> / <a href="/tools/">Tools</a> / PSBAR Statement Generator
     </div>
 
     <header>
@@ -398,7 +398,7 @@ h1, h2, h3, h4 { font-synthesis: none; }
 
     <footer>
         <div class="footer-flex">
-            <div>&copy; 2026 Alvento Ltd.  /  <a href="/privacy">Privacy</a></div>
+            <div>&copy; 2026 Alvento Ltd.  /  <a href="/privacy/">Privacy</a></div>
             <div>alvento.uk</div>
         </div>
     </footer>
@@ -513,7 +513,7 @@ h1, h2, h3, h4 { font-synthesis: none; }
                 .replace(/^### (.*$)/gm, '<h3>$1</h3>')
                 .replace(/^\* (.*$)/gm, '<li>$1</li>')
                 .replace(/\n\n/g, '</p><p>')
-                .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
+                .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (m, text, url) => '<a href="' + url + '">' + text + '</a>');
         }
 
         const htmlContent = mdToHtml(markdown).replace(/<li>/g, '<ul><li>').replace(/<\/li>\n/g, '</li></ul>');
