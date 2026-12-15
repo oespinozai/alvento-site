@@ -1,7 +1,7 @@
 {
  "slug": "are-hidden-photos-on-android-actually-safe",
- "title": "Are hidden photos on Android actually safe?",
- "description": "Hiding a photo usually only changes what your gallery shows. The file can still exist on the phone and in a backup, so check every copy first.",
+ "title": "Are hidden photos on Android safe? What hiding does",
+ "description": "Hiding a photo usually only changes what your gallery shows. The original can stay on the phone and in backups. Here is how to check every copy.",
  "cluster": "protect-photos",
  "related": [
   "hidden-folder-vs-encrypted-vault",
